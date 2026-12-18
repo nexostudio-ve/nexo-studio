@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#07070b" />
-  <title>APEX STUDIO | Diseño Gráfico y Páginas Web</title>
-  <meta name="description" content="Apex Studio: Diseño gráfico y páginas web modernas desde $20. Listas para celular y conectadas a tu WhatsApp." />
+  <title>APEX STUDIO | Flyers y Páginas Web</title>
+  <meta name="description" content="Apex Studio: Flyers publicitarios de alto impacto y páginas web desde $20. Listas para celular y conectadas a tu WhatsApp." />
   <style>
     :root {
       --bg: #07070b;
@@ -100,20 +100,9 @@
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
+      font-weight: 900;
       letter-spacing: 0.08em;
-      font-size: 1.05rem;
-    }
-
-    .brand-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--cyan), var(--violet));
-      box-shadow: 0 0 14px rgba(34, 211, 238, 0.75);
+      font-size: 1.08rem;
     }
 
     .btn-wa-top {
@@ -178,8 +167,12 @@
     .hero p {
       color: var(--muted);
       font-size: 0.98rem;
-      max-width: 340px;
+      max-width: 360px;
       margin: 0 auto 20px;
+    }
+
+    .hero p strong {
+      color: var(--text);
     }
 
     .btn-primary {
@@ -319,26 +312,54 @@
     .service-grid {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
     .service-item {
       background: var(--surface);
       border-radius: 20px;
-      padding: 18px;
+      padding: 20px;
       backdrop-filter: blur(10px);
     }
 
+    .service-item.flyers-highlight {
+      background: linear-gradient(145deg, rgba(34, 211, 238, 0.12), rgba(139, 92, 246, 0.14));
+    }
+
     .service-item h3 {
-      font-size: 1.05rem;
+      font-size: 1.12rem;
       font-weight: 800;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
       color: #f8fafc;
     }
 
     .service-item p {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .service-item p:last-child {
+      margin-bottom: 0;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.97);
     }
 
     footer {
@@ -362,17 +383,14 @@
 
   <main class="container">
     <header>
-      <div class="brand">
-        <span class="brand-dot"></span>
-        <span>APEX STUDIO</span>
-      </div>
+      <div class="brand">APEX STUDIO</div>
       <a class="btn-wa-top js-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
     </header>
 
     <section class="hero">
-      <div class="badge">⚡ DISEÑO &amp; DESARROLLO WEB</div>
+      <div class="badge">⚡ FLYERS · DISEÑO GRÁFICO · PÁGINAS WEB</div>
       <h1>Diseño que impacta. <span class="gradient-text">Webs que venden.</span></h1>
-      <p>Lleva tu negocio al siguiente nivel con flyers llamativos y tu propia página web lista para celulares.</p>
+      <p>Hacemos <strong>flyers publicitarios</strong> que destacan tu marca y <strong>páginas web desde $20</strong> listas para celulares.</p>
       <a class="btn-primary js-wa-plan" href="#" target="_blank" rel="noopener">Quiero mi página por $20 →</a>
       <div class="scroll-hint">
         <span>Desliza para ver más</span>
@@ -399,19 +417,20 @@
     <section class="section">
       <h2>Lo que hacemos en <span class="gradient-text">Apex Studio</span></h2>
       <div class="service-grid">
-        <div class="service-item">
-          <h3>📱 Páginas Web</h3>
-          <p>Landing pages rápidas, limpias y listas para convertir visitas en mensajes a tu WhatsApp.</p>
+        <div class="service-item flyers-highlight">
+          <h3>🎨 Flyers Publicitarios y Promocionales</h3>
+          <p>Diseñamos flyers llamativos y listos para compartir en WhatsApp, Instagram y Facebook: rifas, bingos, comida, tiendas, ofertas y eventos.</p>
+          <a class="btn-secondary js-wa-flyers" href="#" target="_blank" rel="noopener">Cotizar un flyer por WhatsApp →</a>
         </div>
         <div class="service-item">
-          <h3>🎨 Flyers y Diseño Gráfico</h3>
-          <p>Piezas publicitarias con alto impacto visual para rifas, negocios y redes sociales.</p>
+          <h3>📱 Páginas Web</h3>
+          <p>Landing pages rápidas, limpias y listas para convertir visitas en mensajes directos a tu WhatsApp.</p>
         </div>
       </div>
     </section>
 
     <footer>
-      <p><strong>APEX STUDIO</strong> · Diseño Gráfico y Desarrollo Web</p>
+      <p><strong>APEX STUDIO</strong> · Flyers, Diseño Gráfico y Desarrollo Web</p>
     </footer>
   </main>
 
@@ -430,8 +449,9 @@
     // Número de WhatsApp ya configurado
     const WHATSAPP_NUMBER = '584220025814';
 
-    const msgGeneral = encodeURIComponent('Hola Apex Studio, quiero información sobre sus servicios de diseño y páginas web.');
+    const msgGeneral = encodeURIComponent('Hola Apex Studio, quiero información sobre sus flyers y páginas web.');
     const msgPlan20 = encodeURIComponent('Hola Apex Studio, me interesa el Plan Inicio de Página Web por $20.');
+    const msgFlyers = encodeURIComponent('Hola Apex Studio, quiero cotizar un flyer publicitario.');
 
     const buildWaUrl = (text) => `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${text}`;
 
@@ -441,6 +461,10 @@
 
     document.querySelectorAll('.js-wa-plan').forEach(el => {
       el.href = buildWaUrl(msgPlan20);
+    });
+
+    document.querySelectorAll('.js-wa-flyers').forEach(el => {
+      el.href = buildWaUrl(msgFlyers);
     });
   </script>
 </body>
