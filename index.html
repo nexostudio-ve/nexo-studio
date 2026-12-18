@@ -412,7 +412,6 @@
 
     <footer>
       <p><strong>APEX STUDIO</strong> · Diseño Gráfico y Desarrollo Web</p>
-      <p style="margin-top: 6px;">WhatsApp: +58 422-0025814</p>
     </footer>
   </main>
 
@@ -429,17 +428,19 @@
     });
 
     // Número de WhatsApp ya configurado
-    const WHATSAPP_NUMBER = '4220025814';
+    const WHATSAPP_NUMBER = '584220025814';
 
     const msgGeneral = encodeURIComponent('Hola Apex Studio, quiero información sobre sus servicios de diseño y páginas web.');
     const msgPlan20 = encodeURIComponent('Hola Apex Studio, me interesa el Plan Inicio de Página Web por $20.');
 
+    const buildWaUrl = (text) => `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${text}`;
+
     document.querySelectorAll('.js-wa').forEach(el => {
-      el.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msgGeneral}`;
+      el.href = buildWaUrl(msgGeneral);
     });
 
     document.querySelectorAll('.js-wa-plan').forEach(el => {
-      el.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msgPlan20}`;
+      el.href = buildWaUrl(msgPlan20);
     });
   </script>
 </body>
