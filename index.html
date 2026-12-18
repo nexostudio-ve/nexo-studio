@@ -1,384 +1,446 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apex Studio — Diseño Publicitario & Páginas Web</title>
-    <meta name="description" content="Flyers publicitarios, identidad visual y páginas web modernas desde $20.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07070b" />
+  <title>APEX STUDIO | Diseño Gráfico y Páginas Web</title>
+  <meta name="description" content="Apex Studio: Diseño gráfico y páginas web modernas desde $20. Listas para celular y conectadas a tu WhatsApp." />
+  <style>
+    :root {
+      --bg: #07070b;
+      --surface: rgba(255, 255, 255, 0.045);
+      --surface-hover: rgba(255, 255, 255, 0.075);
+      --text: #f5f7ff;
+      --muted: #9aa4bf;
+      --cyan: #22d3ee;
+      --blue: #3b82f6;
+      --violet: #8b5cf6;
+    }
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-    <!-- Google Fonts: Space Grotesk (Títulos) & Plus Jakarta Sans (Cuerpo) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
 
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    /* Resplandores ambientales animados */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        display: ['"Space Grotesk"', 'sans-serif'],
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                    },
-                    colors: {
-                        apex: {
-                            bg: '#07070b',
-                            cyan: '#38bdf8',
-                            indigo: '#6366f1',
-                            violet: '#a855f7',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.36;
+      animation: float 10s ease-in-out infinite alternate;
+    }
 
-    <style>
-        body {
-            background-color: #07070b;
-            color: #f8fafc;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
+    .orb-1 {
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, var(--blue), transparent 70%);
+      top: -60px;
+      left: -80px;
+    }
 
-        /* Animación de degradado vivo para el texto */
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+    .orb-2 {
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, var(--violet), transparent 70%);
+      top: 32%;
+      right: -90px;
+      animation-delay: -3s;
+    }
 
-        .text-gradient-animated {
-            background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc, #38bdf8);
-            background-size: 300% 100%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: gradientShift 5s ease infinite;
-        }
+    .orb-3 {
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, var(--cyan), transparent 70%);
+      bottom: 40px;
+      left: 10%;
+      opacity: 0.24;
+      animation-delay: -6s;
+    }
 
-        /* Orbes ambientales flotantes */
-        @keyframes floatOrb1 {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(35px, 25px) scale(1.12); }
-        }
-        @keyframes floatOrb2 {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(-30px, -20px) scale(1.1); }
-        }
-        @keyframes floatOrb3 {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(20px, -30px) scale(1.15); }
-        }
+    @keyframes float {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(18px, 24px) scale(1.08); }
+    }
 
-        .orb-1 { animation: floatOrb1 10s ease-in-out infinite; }
-        .orb-2 { animation: floatOrb2 12s ease-in-out infinite; }
-        .orb-3 { animation: floatOrb3 14s ease-in-out infinite; }
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 18px 18px 56px;
+    }
 
-        /* Botón principal con brillo y efecto de destello (shine) */
-        .btn-glow {
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(135deg, #38bdf8 0%, #6366f1 50%, #a855f7 100%);
-            background-size: 200% 200%;
-            transition: transform 0.25s ease, box-shadow 0.3s ease, background-position 0.4s ease;
-            box-shadow: 0 12px 32px -8px rgba(99, 102, 241, 0.7);
-        }
-        .btn-glow::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 60%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-            transform: skewX(-20deg);
-            animation: shineSweep 3.8s ease-in-out infinite;
-        }
-        @keyframes shineSweep {
-            0%, 60% { left: -100%; }
-            100% { left: 160%; }
-        }
-        .btn-glow:hover, .btn-glow:active {
-            background-position: right center;
-            box-shadow: 0 16px 38px -6px rgba(168, 85, 247, 0.85);
-            transform: translateY(-2px) scale(1.01);
-        }
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0 22px;
+    }
 
-        /* Superficie glassmorphism limpia sin bordes duros */
-        .glass-card {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 100%);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            transition: transform 0.3s ease, background 0.3s ease;
-        }
-        .glass-card:hover {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 100%);
-            transform: translateY(-2px);
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 1.05rem;
+    }
 
-        /* Borde brillante sutil animado para la tarjeta Plan $25 */
-        .featured-aura {
-            position: relative;
-        }
-        .featured-aura::before {
-            content: '';
-            position: absolute;
-            inset: -1px;
-            border-radius: 2rem;
-            padding: 1px;
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.45), rgba(99, 102, 241, 0.15), rgba(168, 85, 247, 0.45));
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            pointer-events: none;
-        }
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.75);
+    }
 
-        /* Animaciones de entrada al hacer scroll */
-        .reveal {
-            opacity: 0;
-            transform: translateY(22px);
-            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    .btn-wa-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      backdrop-filter: blur(10px);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
 
-        /* Indicador de scroll rebotando suavemente */
-        @keyframes softBounce {
-            0%, 100% { transform: translateY(0); opacity: 0.7; }
-            50% { transform: translateY(6px); opacity: 1; }
-        }
-        .scroll-bounce {
-            animation: softBounce 1.8s ease-in-out infinite;
-        }
-    </style>
+    .btn-wa-top:active {
+      transform: scale(0.96);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 8px 0 20px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(34, 211, 238, 0.12);
+      color: #67e8f9;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 8.5vw, 2.7rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc, #38bdf8);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shineText 5s linear infinite;
+    }
+
+    @keyframes shineText {
+      to { background-position: 250% center; }
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 340px;
+      margin: 0 auto 20px;
+    }
+
+    .btn-primary {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #22d3ee, #3b82f6 50%, #8b5cf6);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 10px 28px rgba(59, 130, 246, 0.35);
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 25%, rgba(255,255,255,0.32) 50%, transparent 75%);
+      transform: translateX(-120%);
+      animation: sweep 3.8s ease-in-out infinite;
+    }
+
+    @keyframes sweep {
+      0%, 60% { transform: translateX(-120%); }
+      100% { transform: translateX(120%); }
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .scroll-hint {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin: 18px 0 8px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      animation: bounce 1.8s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    /* Tarjeta Plan $20 */
+    .plan-card {
+      background: linear-gradient(165deg, rgba(59, 130, 246, 0.14), rgba(139, 92, 246, 0.12) 55%, rgba(255, 255, 255, 0.03));
+      border-radius: 28px;
+      padding: 26px 22px;
+      text-align: center;
+      margin-top: 8px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.38);
+    }
+
+    .service-label {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #67e8f9;
+      margin-bottom: 6px;
+    }
+
+    .plan-title {
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .price-highlight {
+      background: linear-gradient(135deg, #38bdf8, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .features {
+      list-style: none;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-bottom: 22px;
+    }
+
+    .features li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.96rem;
+      color: #e5e9f5;
+    }
+
+    .check {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(34,211,238,0.28), rgba(139,92,246,0.32));
+      color: #67e8f9;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+
+    .note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    /* Servicios */
+    .section {
+      margin-top: 34px;
+    }
+
+    .section h2 {
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .service-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .service-item {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 18px;
+      backdrop-filter: blur(10px);
+    }
+
+    .service-item h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: #f8fafc;
+    }
+
+    .service-item p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    footer strong {
+      color: var(--text);
+    }
+  </style>
 </head>
-<body class="font-sans min-h-screen selection:bg-apex-indigo/40 selection:text-white">
+<body>
+  <div class="ambient">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
 
-    <!-- Fondo de Orbes Ambientales Animados -->
-    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
-        <div class="orb-1 absolute w-[300px] h-[300px] md:w-[500px] md:h-[500px] rounded-full bg-apex-indigo/30 blur-[110px] -top-24 -left-20"></div>
-        <div class="orb-2 absolute w-[280px] h-[280px] md:w-[460px] md:h-[460px] rounded-full bg-apex-violet/25 blur-[110px] top-[32%] -right-24"></div>
-        <div class="orb-3 absolute w-[260px] h-[260px] md:w-[420px] md:h-[420px] rounded-full bg-apex-cyan/25 blur-[110px] bottom-[-8%] left-[12%]"></div>
-    </div>
+  <main class="container">
+    <header>
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>APEX STUDIO</span>
+      </div>
+      <a class="btn-wa-top js-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    </header>
 
-    <!-- Contenedor Principal -->
-    <div class="relative z-10 w-full max-w-xl mx-auto px-4 sm:px-6 pb-10">
+    <section class="hero">
+      <div class="badge">⚡ DISEÑO &amp; DESARROLLO WEB</div>
+      <h1>Diseño que impacta. <span class="gradient-text">Webs que venden.</span></h1>
+      <p>Lleva tu negocio al siguiente nivel con flyers llamativos y tu propia página web lista para celulares.</p>
+      <a class="btn-primary js-wa-plan" href="#" target="_blank" rel="noopener">Quiero mi página por $20 →</a>
+      <div class="scroll-hint">
+        <span>Desliza para ver más</span>
+        <span>⌄</span>
+      </div>
+    </section>
 
-        <!-- 1. Header Compacto -->
-        <header class="sticky top-0 z-30 py-4 flex items-center justify-between bg-[#07070b]/60 backdrop-blur-lg -mx-4 px-4 sm:-mx-6 sm:px-6">
-            <a href="#inicio" class="font-display font-bold text-lg sm:text-xl tracking-wider text-white flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-apex-cyan to-apex-violet shadow-[0_0_14px_rgba(56,189,248,0.9)] animate-pulse"></span>
-                <span>APEX<span class="font-medium text-slate-400"> STUDIO</span></span>
-            </a>
+    <section id="plan" class="plan-card">
+      <div class="badge">⚡ OFERTA DE INICIO</div>
+      <div class="service-label">Página Web</div>
+      <div class="plan-title">Plan Inicio — <span class="price-highlight">$20</span></div>
 
-            <a href="#" data-wa="general" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white bg-white/10 hover:bg-white/20 backdrop-blur-md transition-all active:scale-95">
-                <i data-lucide="message-circle" class="w-4 h-4 text-apex-cyan"></i>
-                <span>WhatsApp</span>
-            </a>
-        </header>
+      <ul class="features">
+        <li><span class="check">✓</span><span>Diseño moderno adaptable a celular</span></li>
+        <li><span class="check">✓</span><span>Presentación clara de servicios o productos</span></li>
+        <li><span class="check">✓</span><span>Botón directo a tu WhatsApp</span></li>
+        <li><span class="check">✓</span><span>Entrega rápida lista para compartir</span></li>
+      </ul>
 
-        <!-- 2. Hero Section (Compacta para que asome el Plan $25 abajo) -->
-        <section id="inicio" class="pt-6 pb-8 text-center">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 text-xs font-medium text-slate-200 mb-5">
-                <span class="w-1.5 h-1.5 rounded-full bg-apex-cyan animate-ping"></span>
-                Diseño Publicitario & Web
-            </div>
+      <a class="btn-primary js-wa-plan" href="#" target="_blank" rel="noopener">Pedir mi página por $20 →</a>
+      <p class="note">* Extras como secciones adicionales o dominio se cotizan aparte.</p>
+    </section>
 
-            <h1 class="font-display font-bold text-4xl sm:text-5xl leading-[1.08] tracking-tight mb-3.5">
-                Diseño que impacta. <br>
-                <span class="text-gradient-animated">Webs que venden.</span>
-            </h1>
+    <section class="section">
+      <h2>Lo que hacemos en <span class="gradient-text">Apex Studio</span></h2>
+      <div class="service-grid">
+        <div class="service-item">
+          <h3>📱 Páginas Web</h3>
+          <p>Landing pages rápidas, limpias y listas para convertir visitas en mensajes a tu WhatsApp.</p>
+        </div>
+        <div class="service-item">
+          <h3>🎨 Flyers y Diseño Gráfico</h3>
+          <p>Piezas publicitarias con alto impacto visual para rifas, negocios y redes sociales.</p>
+        </div>
+      </div>
+    </section>
 
-            <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-sm mx-auto mb-6">
-                Flyers llamativos, identidad visual y páginas web listas para celular conectadas a tu WhatsApp.
-            </p>
+    <footer>
+      <p><strong>APEX STUDIO</strong> · Diseño Gráfico y Desarrollo Web</p>
+      <p style="margin-top: 6px;">WhatsApp: +58 422-0025814</p>
+    </footer>
+  </main>
 
-            <!-- Botón de acción + Indicador para bajar -->
-            <div class="flex flex-col items-center gap-4">
-                <a href="#plan" class="btn-glow w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-semibold text-white text-sm sm:text-base">
-                    Ver Plan Inicio — $20
-                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
-                </a>
+  <script>
+    // Fuerza que la página siempre abra arriba del todo
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      window.scrollTo(0, 0);
+    });
+    window.addEventListener('load', () => {
+      setTimeout(() => window.scrollTo(0, 0), 10);
+    });
 
-                <a href="#plan" class="scroll-bounce inline-flex flex-col items-center gap-1 text-[11px] font-medium text-slate-400 hover:text-apex-cyan transition-colors pt-1">
-                    <span>Desliza para ver más</span>
-                    <i data-lucide="chevron-down" class="w-4 h-4 text-apex-cyan"></i>
-                </a>
-            </div>
-        </section>
+    // Número de WhatsApp ya configurado
+    const WHATSAPP_NUMBER = '584220025814';
 
-        <!-- 3. Tarjeta Destacada: Plan Inicio — $20 -->
-        <section id="plan" class="py-5 reveal">
-            <div class="featured-aura glass-card rounded-[2rem] p-6 sm:p-8 text-center overflow-hidden relative">
-                <div class="absolute inset-0 bg-gradient-to-br from-apex-cyan/10 via-transparent to-apex-violet/15 pointer-events-none"></div>
+    const msgGeneral = encodeURIComponent('Hola Apex Studio, quiero información sobre sus servicios de diseño y páginas web.');
+    const msgPlan20 = encodeURIComponent('Hola Apex Studio, me interesa el Plan Inicio de Página Web por $20.');
 
-                <div class="relative z-10">
-                    <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/10 text-[11px] font-semibold uppercase tracking-widest text-apex-cyan mb-4">
-                        <i data-lucide="zap" class="w-3.5 h-3.5"></i>
-                        Oferta de inicio
-                    </span>
+    document.querySelectorAll('.js-wa').forEach(el => {
+      el.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msgGeneral}`;
+    });
 
-                    <p class="font-display font-bold text-lg sm:text-xl uppercase tracking-[0.18em] text-apex-cyan/95 mb-1.5">
-                        Página Web
-                    </p>
-
-                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mb-6">
-                        Plan Inicio — <span class="text-gradient-animated">$20</span>
-                    </h2>
-
-                    <ul class="space-y-3 text-left max-w-xs sm:max-w-sm mx-auto mb-7">
-                        <li class="flex items-center gap-3 text-slate-100 text-sm sm:text-base">
-                            <span class="w-6 h-6 rounded-full bg-apex-cyan/20 flex items-center justify-center shrink-0">
-                                <i data-lucide="check" class="w-3.5 h-3.5 text-apex-cyan"></i>
-                            </span>
-                            Diseño moderno adaptable a celular
-                        </li>
-                        <li class="flex items-center gap-3 text-slate-100 text-sm sm:text-base">
-                            <span class="w-6 h-6 rounded-full bg-apex-indigo/25 flex items-center justify-center shrink-0">
-                                <i data-lucide="check" class="w-3.5 h-3.5 text-indigo-300"></i>
-                            </span>
-                            Presentación clara de servicios o productos
-                        </li>
-                        <li class="flex items-center gap-3 text-slate-100 text-sm sm:text-base">
-                            <span class="w-6 h-6 rounded-full bg-apex-violet/25 flex items-center justify-center shrink-0">
-                                <i data-lucide="check" class="w-3.5 h-3.5 text-purple-300"></i>
-                            </span>
-                            Botón directo a tu WhatsApp
-                        </li>
-                        <li class="flex items-center gap-3 text-slate-100 text-sm sm:text-base">
-                            <span class="w-6 h-6 rounded-full bg-apex-cyan/20 flex items-center justify-center shrink-0">
-                                <i data-lucide="check" class="w-3.5 h-3.5 text-apex-cyan"></i>
-                            </span>
-                            Entrega rápida lista para compartir
-                        </li>
-                    </ul>
-
-                    <a href="#" data-wa="plan20" class="btn-glow w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-semibold text-white text-sm sm:text-base mb-3">
-                        Quiero mi página por $20 →
-                    </a>
-
-                    <p class="text-[11px] sm:text-xs text-slate-400">
-                        * Extras como secciones adicionales o dominio se cotizan aparte.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. Servicios Compactos -->
-        <section id="servicios" class="py-5 reveal">
-            <h3 class="font-display font-bold text-xl sm:text-2xl text-white text-center mb-4">
-                Lo que hacemos en <span class="text-gradient-animated">Apex Studio</span>
-            </h3>
-
-            <div class="space-y-3">
-                <!-- Páginas Web -->
-                <div class="glass-card rounded-3xl p-4 sm:p-5 flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-apex-cyan/25 to-apex-indigo/25 flex items-center justify-center shrink-0">
-                        <i data-lucide="globe" class="w-5 h-5 text-apex-cyan"></i>
-                    </div>
-                    <div>
-                        <h4 class="font-display font-bold text-base text-white">Páginas Web</h4>
-                        <p class="text-slate-400 text-xs sm:text-sm leading-snug">
-                            Landing pages rápidas, modernas y listas para vender desde el teléfono.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Flyers Publicitarios -->
-                <div class="glass-card rounded-3xl p-4 sm:p-5 flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-apex-indigo/25 to-apex-violet/25 flex items-center justify-center shrink-0">
-                        <i data-lucide="sparkles" class="w-5 h-5 text-indigo-300"></i>
-                    </div>
-                    <div>
-                        <h4 class="font-display font-bold text-base text-white">Flyers Publicitarios</h4>
-                        <p class="text-slate-400 text-xs sm:text-sm leading-snug">
-                            Artes de alto impacto para redes sociales, eventos, promociones y rifas.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Logos / Identidad -->
-                <div class="glass-card rounded-3xl p-4 sm:p-5 flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-apex-violet/25 to-apex-cyan/25 flex items-center justify-center shrink-0">
-                        <i data-lucide="pen-tool" class="w-5 h-5 text-purple-300"></i>
-                    </div>
-                    <div>
-                        <h4 class="font-display font-bold text-base text-white">Logos / Identidad</h4>
-                        <p class="text-slate-400 text-xs sm:text-sm leading-snug">
-                            Diseños limpios pensados para destacar en tu perfil de WhatsApp y redes.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. CTA Final / Footer -->
-        <footer class="pt-6 pb-4 text-center reveal">
-            <div class="glass-card rounded-[2rem] p-6 sm:p-7">
-                <h3 class="font-display font-bold text-2xl text-white mb-2">
-                    ¿Listo para arrancar?
-                </h3>
-                <p class="text-xs sm:text-sm text-slate-400 mb-5">
-                    Escríbeme directo y armamos tu diseño o página web paso a paso.
-                </p>
-
-                <a href="#" data-wa="general" class="btn-glow w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-semibold text-white text-sm sm:text-base mb-5">
-                    <i data-lucide="message-circle" class="w-5 h-5"></i>
-                    Escribir por WhatsApp
-                </a>
-
-                <p class="text-[11px] text-slate-500">
-                    © 2026 Apex Studio — Diseño Publicitario & Web
-                </p>
-            </div>
-        </footer>
-
-    </div>
-
-    <!-- Scripts -->
-    <script>
-        // =========================================================================
-        // CONFIGURACIÓN DE WHATSAPP — CAMBIA AQUÍ TU NÚMERO REAL
-        // Formato: Código de país + número sin espacios ni + (Ej: 584121234567)
-        // =========================================================================
-        const WHATSAPP_NUMBER = '584120000000';
-
-        const WHATSAPP_MESSAGES = {
-            general: 'Hola Apex Studio, quiero información sobre sus servicios de diseño y páginas web.',
-            plan20:  'Hola Apex Studio, me interesa el Plan Inicio de página web por $20.'
-        };
-
-        // Inicializar iconos Lucide
-        lucide.createIcons();
-
-        // Configurar enlaces de WhatsApp
-        document.querySelectorAll('[data-wa]').forEach(link => {
-            const type = link.getAttribute('data-wa');
-            const message = encodeURIComponent(WHATSAPP_MESSAGES[type] || WHATSAPP_MESSAGES.general);
-            link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
-            link.target = '_blank';
-            link.rel = 'noopener noreferrer';
-        });
-
-        // Animación suave de aparición al hacer scroll
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.12 });
-
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    </script>
+    document.querySelectorAll('.js-wa-plan').forEach(el => {
+      el.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msgPlan20}`;
+    });
+  </script>
 </body>
 </html>
-```
